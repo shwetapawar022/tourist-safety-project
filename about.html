@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Tourist Safety Tracking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.7;
+        }
+
+        /* --- HEADER --- */
+        .site-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); font-size: 1.5rem; }
+
+        .nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .nav a:hover, .nav a.active { color: var(--primary); }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+        }
+
+        /* --- HERO SECTION --- */
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .about-hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        
+        /* Floating Cards Container */
+        .stats-container {
+            max-width: 1000px;
+            margin: -50px auto 4rem; /* Negative margin pulls it up into hero */
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .stat-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .stat-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* --- CONTENT SECTIONS --- */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .split-layout {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+        .split-layout.reverse { flex-direction: row-reverse; }
+
+        .split-text { flex: 1; }
+        .split-image { flex: 1; }
+
+        .split-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        h2 { font-size: 2.2rem; color: var(--text-dark); margin-bottom: 1.5rem; line-height: 1.2; }
+        
+        .text-content p { color: var(--text-light); margin-bottom: 1rem; }
+        
+        .feature-list { list-style: none; margin-top: 1.5rem; }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .feature-list i { color: var(--primary); }
+
+        /* --- FUTURE GRID --- */
+        .future-section {
+            background: var(--bg-light);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .feature-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* --- FOOTER --- */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .split-layout, .split-layout.reverse { flex-direction: column; gap: 2rem; }
+            .about-hero h1 { font-size: 2.2rem; }
+            .stats-container { margin-top: 2rem; }
+            .nav { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> TouristSafe
+            </a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div style="display: flex; gap: 10px;">
+                <a href="login.html" class="nav-btn" style="background:transparent; color:var(--text-dark)!important; border:1px solid #ccc;">Login</a>
+                <a href="registration.html" class="nav-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="about-hero">
+        <h1>About Us</h1>
+        <p>Building a safer world for travelers through technology, community, and instant response.</p>
+        <div style="height: 50px;"></div> </section>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Our Objective</h3>
+            <p>Ensure every tourist feels safe and secure during their journey.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-truck-medical"></i></div>
+            <h3>Emergency Support</h3>
+            <p>Providing instant SOS alerts to authorities and hospitals.</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3>Admin Monitoring</h3>
+            <p>Centralized control to manage risks and deploy help fast.</p>
+        </div>
+    </div>
+
+    <div class="section-container">
+        
+        <div class="split-layout">
+            <div class="split-text text-content">
+                <span class="section-title">The Platform</span>
+                <h2>What is Tourist Safety Tracking?</h2>
+                <p>The Tourist Safety Tracking System is a smart web-based application designed to bridge the gap between travelers and emergency services. We provide a platform where tourists can stay connected with authorities and receive help instantly.</p>
+                <p>Traveling to new places involves risks such as getting lost, medical emergencies, or language barriers. Our system mitigates these risks by providing a <strong>digital safety companion</strong> that is always with you.</p>
+            </div>
+            <div class="split-image">
+                <img src="https://images.unsplash.com/photo-1519055548599-6d4d129508c4?q=80&w=1000&auto=format&fit=crop" alt="Traveler with Map">
+            </div>
+        </div>
+
+        <div class="split-layout reverse">
+            <div class="split-text text-content">
+                <span class="section-title">The Problem</span>
+                <h2>Why Tourists Need This?</h2>
+                <p>Tourists often travel to unfamiliar locations where they may not know local emergency numbers or nearby help centers. In critical moments, every second counts.</p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> Unfamiliar places and complex routes</li>
+                    <li><i class="fa-solid fa-check"></i> Language barriers with locals</li>
+                    <li><i class="fa-solid fa-check"></i> Lack of centralized support systems</li>
+                </ul>
+            </div>
+            <div class="split-image">
+                <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop" alt="Tourists Hiking">
+            </div>
+        </div>
+
+    </div>
+
+    <section class="future-section">
+        <span class="section-title">Roadmap</span>
+        <h2>Future Enhancements</h2>
+        <p>We are constantly innovating. Here is what's coming next.</p>
+
+        <div class="grid-cards">
+            <div class="feature-card">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                <h4>Live GPS Tracking</h4>
+                <p>Real-time movement tracking on high-precision maps for families.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-bell"></i>
+                <h4>SMS & Email Alerts</h4>
+                <p>Automated notifications sent to registered emergency contacts.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-building-shield"></i>
+                <h4>Police Integration</h4>
+                <p>Direct dashboard access for local police stations to view alerts.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-robot"></i>
+                <h4>AI Safety Alerts</h4>
+                <p>Predictive warnings about unsafe zones based on historical data.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Tourist Safety Tracking System. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

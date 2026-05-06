@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | Tourist Safety Tracking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --input-border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER (Consistent) --- */
+        .site-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); font-size: 1.5rem; }
+
+        .nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .nav a:hover, .nav a.active { color: var(--primary); }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+        }
+
+        /* --- CONTACT CONTAINER --- */
+        .contact-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* --- LEFT SIDE: INFO PANEL --- */
+        .contact-info {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 3rem;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Circle decorations */
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .contact-info::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -20px;
+            right: 50px;
+        }
+
+        .info-header h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .info-header p { opacity: 0.8; line-height: 1.6; }
+
+        .info-list {
+            margin: 3rem 0;
+            list-style: none;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item i { font-size: 1.5rem; width: 30px; text-align: center; }
+
+        .social-icons { display: flex; gap: 1rem; }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-icons a:hover { background: white; color: var(--primary); }
+
+        /* --- RIGHT SIDE: FORM --- */
+        .contact-form {
+            flex: 1.5;
+            padding: 3rem;
+            min-width: 300px;
+        }
+
+        .form-header { margin-bottom: 2rem; }
+        .form-header h3 { color: var(--text-dark); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .form-header p { color: var(--text-light); font-size: 0.9rem; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .full-width { grid-column: span 2; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper { position: relative; }
+        
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: var(--text-light);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            background: #f9fafb;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-input { min-height: 120px; resize: vertical; }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* --- FOOTER --- */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-card { flex-direction: column; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .nav { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i> TouristSafe
+            </a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div style="display: flex; gap: 10px;">
+                <a href="login.html" class="nav-btn" style="background:transparent; color:var(--text-dark)!important; border:1px solid #ccc;">Login</a>
+                <a href="registration.html" class="nav-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="contact-wrapper">
+        <div class="contact-card">
+            
+            <div class="contact-info">
+                <div class="info-header">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions about our tracking system? Fill up the form and our team will get back to you within 24 hours.</p>
+                </div>
+
+                <ul class="info-list">
+                    <li class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>support@touristsafe.com</span>
+                    </li>
+                    <li class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>123 Tech Park, Solapur, MH</span>
+                    </li>
+                </ul>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="form-header">
+                    <h3>Send us a Message</h3>
+                    <p>We'd love to hear from you. Please fill out the details below.</p>
+                </div>
+
+                <form onsubmit="sendMessage(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" class="form-input" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" class="form-input" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mobile Number</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" class="form-input" placeholder="+91..." required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-tag"></i>
+                                <input type="text" class="form-input" placeholder="Inquiry / Support" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">Message</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-comment-dots" style="top: 15px;"></i>
+                                <textarea class="form-input" placeholder="Type your message here..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Send Message <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Tourist Safety Tracking System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function sendMessage(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.submit-btn');
+            const originalContent = btn.innerHTML;
+
+            btn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.style.opacity = '0.8';
+
+            // Simulate API delay
+            setTimeout(() => {
+                alert("Message Sent Successfully! We will contact you soon.");
+                btn.innerHTML = originalContent;
+                btn.style.opacity = '1';
+                e.target.reset(); // Clear form
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>

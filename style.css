@@ -1,0 +1,279 @@
+/* =====================
+   RESET & BASE STYLES
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f6fb;
+    color: #333;
+}
+
+
+
+/* =====================
+   HEADER / NAVBAR
+===================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(to right, #1e3c72, #2a6fd6);
+    padding: 16px 60px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav ul li a {
+    text-decoration: none;
+    color: #ffffffcc;
+    font-size: 15px;
+    padding-bottom: 6px;
+}
+
+.nav ul li a:hover,
+.nav ul li a.active {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+}
+
+/* =====================
+   HERO SECTION
+===================== */
+.hero {
+    height: 420px;
+    background: linear-gradient(to bottom, #2a6fd6, #7fb5ff, #f4f6fb);
+    text-align: center;
+    padding-top: 90px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: #e8f0ff;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 14px 36px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn.primary {
+    background-color: #1f66cc;
+    color: #fff;
+}
+
+.btn.secondary {
+    background-color: #3aa655;
+    color: #fff;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* =====================
+   FEATURES SECTION
+===================== */
+.features {
+    padding: 60px 80px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 22px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.feature-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background-color: #fff;
+    width: 280px;
+    border-radius: 10px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+}
+
+.card.red h3 {
+    color: #d9534f;
+}
+
+.card.green h3 {
+    color: #2e8b57;
+}
+
+
+
+
+/* =====================
+   ABOUT SECTION
+===================== */
+.about-section {
+    background: linear-gradient(to bottom, #f4f6fb, #eaf0ff);
+    padding: 70px 20px;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-container h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #1e3c72;
+}
+
+.about-intro {
+    font-size: 16px;
+    color: #444;
+    max-width: 800px;
+    margin: 0 auto 50px;
+    line-height: 1.6;
+}
+
+.about-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.about-card {
+    background: #ffffff;
+    width: 280px;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.about-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #2a6fd6;
+}
+
+.about-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================
+   FOOTER
+===================== */
+.site-footer {
+    background-color: #243746;
+    color: #cfd8e3;
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+    margin-top: 60px;
+}
+
+/* =====================
+   RESPONSIVE (BASIC)
+===================== */
+@media (max-width: 900px) {
+    .nav {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .feature-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
